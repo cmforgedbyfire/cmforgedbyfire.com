@@ -43,6 +43,9 @@
     .marketplaces + .inventory { margin-top: .85rem; }
     .marketplace-panel { scroll-margin-top: 1rem; }
     .inventory h2 { margin: 0; font: bold clamp(1.65rem, 4vw, 2.35rem)/1.1 Georgia, serif; }
+    .inventory-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    .inventory-heading .button { background: var(--forest); color: var(--cream); text-align: center; }
+    .inventory-heading .button:hover { background: var(--leaf); }
     .inventory > p { color: var(--muted); margin: .6rem 0 0; }
     .catalog-tools { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; padding: 1rem; border: 1px solid var(--border); border-radius: .4rem; background: #edf2e9; }
     [hidden] { display: none !important; }
@@ -96,7 +99,10 @@
       <a href="#facebook">Facebook Marketplace</a>
     </nav>
     <section class="inventory marketplace-panel wrap" id="ebay" aria-labelledby="inventory-title">
-      <h2 id="inventory-title">eBay inventory</h2>
+      <div class="inventory-heading">
+        <h2 id="inventory-title">eBay inventory</h2>
+        <a class="button" href="https://www.ebay.com/sch/i.html?_ssn=scottstradingpost" target="_blank" rel="noopener">View Current Listings on eBay</a>
+      </div>
       <p>This catalog is a snapshot. Check eBay for current availability, photos, and delivery estimates.</p>
       <div class="catalog-tools" id="catalog-tools" hidden>
         <div class="catalog-field">
