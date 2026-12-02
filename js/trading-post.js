@@ -49,6 +49,8 @@
       const title = document.createElement('h3');
       const link = document.createElement('a');
       link.href = `https://www.ebay.com/itm/${item.id}`;
+      link.target = '_blank';
+      link.rel = 'noopener';
       link.textContent = item.title;
       title.append(link);
       const details = document.createElement('p');
