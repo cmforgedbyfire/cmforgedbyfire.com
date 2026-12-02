@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop Scott’s Trading Post for storage-unit finds, electronics, trading cards, and more. See current prices and checkout on eBay.">
+  <link rel="canonical" href="https://cmforgedbyfire.com/scotts-trading-post.html">
+  <link rel="icon" href="favicon.ico">
+  <title>Scott’s Trading Post | Storage Unit Finds</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17271e;
+      --paper: #f5f5ec;
+      --forest: #184a36;
+      --leaf: #357655;
+      --cream: #fff9e9;
+      --muted: #46594b;
+      --border: #c4cfc2;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.55 system-ui, sans-serif; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #a18948; outline-offset: 4px; }
+    .wrap { width: min(1080px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .site-header { padding: 1rem 0; background: #211b16; color: #fff5e5; }
+    .header-row, nav { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .header-row { gap: 1rem 2rem; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; font: bold 1.12rem Georgia, serif; text-decoration: none; }
+    .brand img { border-radius: .375rem; }
+    nav a { padding: .4rem .65rem; border: 1px solid #78634b; border-radius: .45rem; font-size: .82rem; text-decoration: none; }
+    nav .current { background: var(--forest); border-color: #81ac8f; color: var(--cream); font-weight: 800; }
+    .hero { padding: clamp(2rem, 6vw, 4.75rem) 0; background: var(--forest); color: var(--cream); border-bottom: 2px solid var(--ink); }
+    .hero h1 { margin: 0; max-width: 16ch; font: bold clamp(2.6rem, 7vw, 5.6rem)/.96 Georgia, serif; letter-spacing: -.04em; }
+    .hero p { max-width: 49ch; margin: 1.1rem 0 1.5rem; font-size: clamp(1rem, 2.4vw, 1.2rem); }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem .9rem; border-radius: .4rem; text-decoration: none; font-weight: 750; }
+    .button-shop { background: var(--cream); color: var(--ink); }
+    .button-shop:hover { background: #e2eddc; }
+    .inventory { margin-block: 2rem 2.5rem; padding: 1.25rem 1.5rem; border: 1px solid var(--border); border-left: .35rem solid var(--leaf); border-radius: .55rem; background: #fffdf7; }
+    .inventory h2 { margin: 0; font: bold clamp(1.65rem, 4vw, 2.35rem)/1.1 Georgia, serif; }
+    .inventory > p { color: var(--muted); margin: .6rem 0 0; }
+    .catalog-tools { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    .catalog-tools label { font-weight: 650; }
+    .catalog-tools input { min-height: 44px; width: min(100%, 23rem); font: inherit; padding: .45rem .65rem; border: 1px solid var(--muted); border-radius: .4rem; }
+    .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .85rem; margin-top: .85rem; }
+    .listing { display: grid; align-content: start; gap: .45rem; padding: .9rem; border: 1px solid var(--border); border-top: .25rem solid var(--leaf); border-radius: .4rem; overflow-wrap: anywhere; }
+    .listing h3, .listing p { margin: 0; }
+    .listing img { width: 100%; height: 10rem; object-fit: contain; }
+    .listing h3 { font-size: 1rem; }
+    .listing a { color: var(--forest); font-weight: 650; }
+    .listing p { color: var(--muted); font-size: .9rem; }
+    footer { border-top: 1px solid var(--border); padding: 1rem 0; color: var(--muted); }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 2rem); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="assets/logos/forgedbyfire.jpg" width="36" height="36" alt="">Forged By Fire Software</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="software.html">Software (Free)</a>
+        <a href="games.html">Games</a>
+        <a href="ai.html">AI</a>
+        <a href="dev-blog.html">Dev Blog</a>
+        <a href="services.html">Request a Project</a>
+        <a class="current" href="scotts-trading-post.html" aria-current="page">Scott’s Trading Post</a>
+      </nav>
+    </div>
+  </header>
+  <main id="trading-post">
+    <section class="hero" aria-labelledby="shop-title">
+      <div class="wrap">
+        <h1 id="shop-title">Scott’s Trading Post</h1>
+        <p>I buy storage units and resell what I find. Browse the catalog below or see what’s up for sale right now on eBay.</p>
+        <a class="button button-shop" href="https://www.ebay.com/sch/i.html?_ssn=scottstradingpost">Shop Active Listings on eBay</a>
+      </div>
+    </section>
+    <section class="inventory wrap" aria-labelledby="inventory-title">
+      <h2 id="inventory-title">Inventory</h2>
+      <p>This catalog is a snapshot. Check eBay for current availability, photos, and delivery estimates.</p>
+      <div class="catalog-tools" id="catalog-tools" hidden>
+        <label for="catalog-search">Search listings</label>
+        <input type="search" id="catalog-search">
+      </div>
+      <p id="catalog-status" role="status"></p>
+      <div class="catalog" id="catalog"></div>
+    </section>
+  </main>
+  <footer><div class="wrap">Checkout and order updates are handled on eBay.</div></footer>
+  <script src="assets/trading-post-inventory.js"></script>
+  <script src="js/trading-post.js"></script>
+</body>
+</html>

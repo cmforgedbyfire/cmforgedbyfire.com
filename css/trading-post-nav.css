@@ -1,0 +1,12 @@
+.nav .nav-link.trading-post-link {
+  background: #184a36;
+  border-color: #81ac8f;
+  color: #fff9e9;
+  font-weight: 750;
+}
+
+.nav .nav-link.trading-post-link:hover,
+.nav .nav-link.trading-post-link:focus-visible {
+  background: #245b43;
+  color: #fff9e9;
+}
