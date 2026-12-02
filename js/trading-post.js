@@ -1,4 +1,22 @@
 (() => {
+  const links = [...document.querySelectorAll('.marketplaces a')];
+  const panels = [...document.querySelectorAll('.marketplace-panel')];
+
+  function showMarket(hash) {
+    const active = links.find(link => link.hash === hash) ?? links[0];
+    for (const link of links) {
+      if (link === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    for (const panel of panels) panel.hidden = '#' + panel.id !== active.hash;
+  }
+
+  for (const link of links) link.addEventListener('click', () => showMarket(link.hash));
+  window.addEventListener('hashchange', () => showMarket(window.location.hash));
+  showMarket(window.location.hash);
+})();
+
+(() => {
   const snapshot = window.scottsTradingPostInventory;
   const status = document.querySelector('#catalog-status');
   if (!Array.isArray(snapshot?.items)) {

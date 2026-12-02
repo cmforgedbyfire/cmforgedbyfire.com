@@ -36,7 +36,12 @@
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem .9rem; border-radius: .4rem; text-decoration: none; font-weight: 750; }
     .button-shop { background: var(--cream); color: var(--ink); }
     .button-shop:hover { background: #e2eddc; }
+    .marketplaces { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .marketplaces a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .85rem; border: 1px solid var(--border); border-radius: .4rem; background: #fffdf7; color: var(--forest); font-weight: 750; text-decoration: none; }
+    .marketplaces a[aria-current="location"] { background: var(--forest); border-color: var(--forest); color: var(--cream); }
     .inventory { margin-block: 2rem 2.5rem; padding: 1.25rem 1.5rem; border: 1px solid var(--border); border-left: .35rem solid var(--leaf); border-radius: .55rem; background: #fffdf7; }
+    .marketplaces + .inventory { margin-top: .85rem; }
+    .marketplace-panel { scroll-margin-top: 1rem; }
     .inventory h2 { margin: 0; font: bold clamp(1.65rem, 4vw, 2.35rem)/1.1 Georgia, serif; }
     .inventory > p { color: var(--muted); margin: .6rem 0 0; }
     .catalog-tools { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
@@ -49,9 +54,15 @@
     .listing h3 { font-size: 1rem; }
     .listing a { color: var(--forest); font-weight: 650; }
     .listing p { color: var(--muted); font-size: .9rem; }
+    .marketplace-listing { display: grid; gap: .85rem; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: center; max-width: 40rem; margin-top: 1rem; }
+    .marketplace-listing img { width: 100%; height: auto; border-radius: .4rem; }
+    .marketplace-listing h3, .marketplace-listing p { margin: 0 0 .65rem; }
+    .marketplace-link { margin-top: 1rem; background: var(--forest); color: var(--cream); }
     footer { border-top: 1px solid var(--border); padding: 1rem 0; color: var(--muted); }
     @media (max-width: 650px) {
       .wrap { width: calc(100% - 2rem); }
+      .marketplace-listing { grid-template-columns: 1fr; }
+      .marketplace-listing img { max-width: 12rem; }
     }
   </style>
 </head>
@@ -74,12 +85,17 @@
     <section class="hero" aria-labelledby="shop-title">
       <div class="wrap">
         <h1 id="shop-title">Scott’s Trading Post</h1>
-        <p>I buy storage units and resell what I find. Browse the catalog below or see what’s up for sale right now on eBay.</p>
+        <p>I buy storage units and resell what I find. Browse my listings on eBay, KSL Classifieds, and Facebook Marketplace.</p>
         <a class="button button-shop" href="https://www.ebay.com/sch/i.html?_ssn=scottstradingpost">Shop Active Listings on eBay</a>
       </div>
     </section>
-    <section class="inventory wrap" aria-labelledby="inventory-title">
-      <h2 id="inventory-title">Inventory</h2>
+    <nav class="marketplaces wrap" aria-label="Shop by marketplace">
+      <a href="#ebay">eBay</a>
+      <a href="#ksl">KSL Classifieds</a>
+      <a href="#facebook">Facebook Marketplace</a>
+    </nav>
+    <section class="inventory marketplace-panel wrap" id="ebay" aria-labelledby="inventory-title">
+      <h2 id="inventory-title">eBay inventory</h2>
       <p>This catalog is a snapshot. Check eBay for current availability, photos, and delivery estimates.</p>
       <div class="catalog-tools" id="catalog-tools" hidden>
         <label for="catalog-search">Search listings</label>
@@ -88,9 +104,25 @@
       <p id="catalog-status" role="status"></p>
       <div class="catalog" id="catalog"></div>
     </section>
+    <section class="inventory marketplace-panel wrap" id="ksl" aria-labelledby="ksl-title">
+      <h2 id="ksl-title">KSL Classifieds</h2>
+      <p>Open my KSL listing to see the item, photos, asking price, and pickup details.</p>
+      <a class="button marketplace-link" href="https://classifieds.ksl.com/listing/82578707">View My KSL Listing</a>
+    </section>
+    <section class="inventory marketplace-panel wrap" id="facebook" aria-labelledby="facebook-title">
+      <h2 id="facebook-title">Facebook Marketplace</h2>
+      <article class="marketplace-listing">
+        <img src="assets/trading-post-logitech-wave-keys.jpg" width="600" height="800" alt="Graphite Logitech Wave Keys keyboard with its cushioned palm rest" loading="lazy">
+        <div>
+          <h3>Logitech Wave Keys MK670 Wireless Ergonomic Keyboard</h3>
+          <p>Check the listing for the asking price, availability, and pickup details.</p>
+          <a class="button marketplace-link" href="https://www.facebook.com/marketplace/item/2547553452438448/">View on Facebook Marketplace</a>
+        </div>
+      </article>
+    </section>
   </main>
-  <footer><div class="wrap">Checkout and order updates are handled on eBay.</div></footer>
+  <footer><div class="wrap">Purchases and pickup arrangements are handled through the marketplace where the item is listed.</div></footer>
   <script src="assets/trading-post-inventory.js"></script>
-  <script src="js/trading-post.js"></script>
+  <script src="js/trading-post.js?v=marketplaces"></script>
 </body>
 </html>
