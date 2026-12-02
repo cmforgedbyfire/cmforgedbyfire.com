@@ -25,6 +25,30 @@
   }
   const catalog = document.querySelector('#catalog');
   const search = document.querySelector('#catalog-search');
+  const category = document.querySelector('#catalog-category');
+  const subcategory = document.querySelector('#catalog-subcategory');
+  const inventory = snapshot.items.map(item => ({
+    ...item, browsing: window.scottsTradingPostCategory(item)
+  }));
+  const groups = new Map();
+  for (const item of inventory) {
+    const [parent, child] = item.browsing;
+    if (!groups.has(parent)) groups.set(parent, new Map());
+    const children = groups.get(parent);
+    children.set(child, (children.get(child) || 0) + 1);
+  }
+  const sorted = map => [...map.keys()].sort((a, b) => a.localeCompare(b));
+  const option = (value, label) => new Option(label, value);
+  category.replaceChildren(option('', `All categories (${inventory.length})`),
+    ...sorted(groups).map(parent => option(parent,
+      `${parent} (${[...groups.get(parent).values()].reduce((sum, count) => sum + count, 0)})`)));
+
+  function updateSubcategories() {
+    const children = groups.get(category.value);
+    subcategory.disabled = !children;
+    subcategory.replaceChildren(option('', children ? 'All subcategories' : 'Choose a category first'),
+      ...(children ? sorted(children).map(child => option(child, `${child} (${children.get(child)})`)) : []));
+  }
   const date = new Date(snapshot.updatedAt).toLocaleDateString();
   const price = item => new Intl.NumberFormat('en-US', {
     style: 'currency', currency: item.currency
@@ -32,10 +56,14 @@
 
   function render() {
     const query = search.value.trim().toLowerCase();
-    const items = snapshot.items.filter(item =>
-      [item.title, item.category, item.condition].some(value => value.toLowerCase().includes(query))
+    const items = inventory.filter(item =>
+      (!category.value || item.browsing[0] === category.value) &&
+      (!subcategory.value || item.browsing[1] === subcategory.value) &&
+      [item.title, item.category, item.condition, ...item.browsing].some(value => (value || '').toLowerCase().includes(query))
     );
-    status.textContent = `${items.length} of ${snapshot.items.length} listings · Updated ${date}`;
+    const path = [category.value, subcategory.value].filter(Boolean).join(' / ');
+    status.textContent = `${items.length} of ${inventory.length} listings${path ? ` · ${path}` : ''} · Updated ${date}`;
+    document.querySelector('#catalog-empty').hidden = items.length > 0;
     const cards = items.map(item => {
       const card = document.createElement('article');
       card.className = 'listing';
@@ -55,7 +83,10 @@
       title.append(link);
       const details = document.createElement('p');
       details.textContent = [price(item), item.condition].filter(Boolean).join(' · ');
-      card.append(title, details);
+      const trail = document.createElement('p');
+      trail.className = 'listing-category';
+      trail.textContent = item.browsing.join(' / ');
+      card.append(trail, title, details);
       return card;
     });
     catalog.replaceChildren(...cards);
@@ -63,5 +94,13 @@
 
   document.querySelector('#catalog-tools').hidden = false;
   search.addEventListener('input', render);
+  category.addEventListener('change', () => { updateSubcategories(); render(); });
+  subcategory.addEventListener('change', render);
+  document.querySelector('#catalog-reset').addEventListener('click', () => {
+    category.value = '';
+    search.value = '';
+    updateSubcategories();
+    render();
+  });
   render();
 })();

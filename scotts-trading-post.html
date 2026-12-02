@@ -21,7 +21,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.55 system-ui, sans-serif; }
     a { color: inherit; }
-    a:focus-visible { outline: 3px solid #a18948; outline-offset: 4px; }
+    :is(a, input, select, button):focus-visible { outline: 3px solid #a18948; outline-offset: 4px; }
     .wrap { width: min(1080px, calc(100% - 2.5rem)); margin-inline: auto; }
     .site-header { padding: 1rem 0; background: #211b16; color: #fff5e5; }
     .header-row, nav { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
@@ -44,9 +44,14 @@
     .marketplace-panel { scroll-margin-top: 1rem; }
     .inventory h2 { margin: 0; font: bold clamp(1.65rem, 4vw, 2.35rem)/1.1 Georgia, serif; }
     .inventory > p { color: var(--muted); margin: .6rem 0 0; }
-    .catalog-tools { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    .catalog-tools { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; padding: 1rem; border: 1px solid var(--border); border-radius: .4rem; background: #edf2e9; }
+    [hidden] { display: none !important; }
+    .catalog-field { display: grid; align-content: start; gap: .3rem; min-width: 0; }
     .catalog-tools label { font-weight: 650; }
-    .catalog-tools input { min-height: 44px; width: min(100%, 23rem); font: inherit; padding: .45rem .65rem; border: 1px solid var(--muted); border-radius: .4rem; }
+    .catalog-tools input, .catalog-tools select { min-height: 44px; width: 100%; min-width: 0; font: inherit; padding: .45rem .65rem; border: 1px solid var(--muted); border-radius: .4rem; background: #fffdf7; color: var(--ink); }
+    .catalog-tools select:disabled { opacity: .65; }
+    .catalog-tools button { justify-self: start; align-self: end; min-height: 44px; padding: .45rem .85rem; border: 1px solid var(--forest); border-radius: .4rem; background: #fffdf7; color: var(--forest); font: inherit; cursor: pointer; }
+    .listing .listing-category { color: var(--forest); font-size: .78rem; font-weight: 650; }
     .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .85rem; margin-top: .85rem; }
     .listing { display: grid; align-content: start; gap: .45rem; padding: .9rem; border: 1px solid var(--border); border-top: .25rem solid var(--leaf); border-radius: .4rem; overflow-wrap: anywhere; }
     .listing h3, .listing p { margin: 0; }
@@ -58,6 +63,7 @@
     footer { border-top: 1px solid var(--border); padding: 1rem 0; color: var(--muted); }
     @media (max-width: 650px) {
       .wrap { width: calc(100% - 2rem); }
+      .catalog-tools { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -93,10 +99,22 @@
       <h2 id="inventory-title">eBay inventory</h2>
       <p>This catalog is a snapshot. Check eBay for current availability, photos, and delivery estimates.</p>
       <div class="catalog-tools" id="catalog-tools" hidden>
-        <label for="catalog-search">Search listings</label>
-        <input type="search" id="catalog-search">
+        <div class="catalog-field">
+          <label for="catalog-category">Category</label>
+          <select id="catalog-category"><option value="">All categories</option></select>
+        </div>
+        <div class="catalog-field">
+          <label for="catalog-subcategory">Subcategory</label>
+          <select id="catalog-subcategory" disabled><option value="">Choose a category first</option></select>
+        </div>
+        <div class="catalog-field">
+          <label for="catalog-search">Search listings</label>
+          <input type="search" id="catalog-search" placeholder="Search titles, categories, or condition">
+        </div>
+        <button type="button" id="catalog-reset">Clear filters</button>
       </div>
       <p id="catalog-status" role="status"></p>
+      <p id="catalog-empty" hidden>No listings match these filters. Try a different search or clear the filters.</p>
       <div class="catalog" id="catalog"></div>
     </section>
     <section class="inventory marketplace-panel wrap" id="ksl" aria-labelledby="ksl-title">
@@ -112,6 +130,7 @@
   </main>
   <footer><div class="wrap">Purchases and pickup arrangements are handled through the marketplace where the item is listed.</div></footer>
   <script src="assets/trading-post-inventory.js"></script>
-  <script src="js/trading-post.js?v=new-tabs-20261202"></script>
+  <script src="js/trading-post-categories.js?v=20261202-1"></script>
+  <script src="js/trading-post.js?v=categories-20261202-1"></script>
 </body>
 </html>
