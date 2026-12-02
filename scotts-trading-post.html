@@ -54,15 +54,10 @@
     .listing h3 { font-size: 1rem; }
     .listing a { color: var(--forest); font-weight: 650; }
     .listing p { color: var(--muted); font-size: .9rem; }
-    .marketplace-listing { display: grid; gap: .85rem; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: center; max-width: 40rem; margin-top: 1rem; }
-    .marketplace-listing img { width: 100%; height: auto; border-radius: .4rem; }
-    .marketplace-listing h3, .marketplace-listing p { margin: 0 0 .65rem; }
     .marketplace-link { margin-top: 1rem; background: var(--forest); color: var(--cream); }
     footer { border-top: 1px solid var(--border); padding: 1rem 0; color: var(--muted); }
     @media (max-width: 650px) {
       .wrap { width: calc(100% - 2rem); }
-      .marketplace-listing { grid-template-columns: 1fr; }
-      .marketplace-listing img { max-width: 12rem; }
     }
   </style>
 </head>
@@ -106,19 +101,13 @@
     </section>
     <section class="inventory marketplace-panel wrap" id="ksl" aria-labelledby="ksl-title">
       <h2 id="ksl-title">KSL Classifieds</h2>
-      <p>Open my KSL listing to see the item, photos, asking price, and pickup details.</p>
-      <a class="button marketplace-link" href="https://classifieds.ksl.com/listing/82578707">View My KSL Listing</a>
+      <p>Browse all my current KSL listings, with photos, prices, and pickup details on KSL.</p>
+      <a class="button marketplace-link" href="https://classifieds.ksl.com/search/member/2373378">Shop All My KSL Listings</a>
     </section>
     <section class="inventory marketplace-panel wrap" id="facebook" aria-labelledby="facebook-title">
       <h2 id="facebook-title">Facebook Marketplace</h2>
-      <article class="marketplace-listing">
-        <img src="assets/trading-post-logitech-wave-keys.jpg" width="600" height="800" alt="Graphite Logitech Wave Keys keyboard with its cushioned palm rest" loading="lazy">
-        <div>
-          <h3>Logitech Wave Keys MK670 Wireless Ergonomic Keyboard</h3>
-          <p>Check the listing for the asking price, availability, and pickup details.</p>
-          <a class="button marketplace-link" href="https://www.facebook.com/marketplace/item/2547553452438448/">View on Facebook Marketplace</a>
-        </div>
-      </article>
+      <p>Browse all my current Facebook Marketplace listings, with photos, prices, and pickup details on Facebook.</p>
+      <a class="button marketplace-link" href="https://www.facebook.com/marketplace/profile/100014492027943/">Shop All My Facebook Listings</a>
     </section>
   </main>
   <footer><div class="wrap">Purchases and pickup arrangements are handled through the marketplace where the item is listed.</div></footer>
