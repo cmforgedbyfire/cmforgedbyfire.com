@@ -1,16 +1,16 @@
-/* The home page keeps its masthead at the left and its product catalog centered. */
+/* Keep the home-page masthead and product catalog centered. */
 .home-page .site-header {
   padding: 16px 0 14px;
 }
 
 .home-page .site-header > .container {
-  max-width: none;
-  margin: 0;
+  max-width: 1080px;
+  margin: 0 auto;
   padding-inline: 24px;
 }
 
 .home-page .brand-row {
-  justify-content: flex-start;
+  justify-content: center;
   flex-wrap: nowrap;
   gap: 20px;
 }
@@ -21,10 +21,10 @@
   flex-shrink: 0;
 }
 
-.home-page .brand-text { text-align: left; }
+.home-page .brand-text { text-align: center; }
 .home-page .brand-title { font-size: clamp(1.6rem, 2.8vw, 2.35rem); }
 .home-page .brand-subtitle { font-size: 1.05rem; }
-.home-page .nav { justify-content: flex-start; gap: 10px; margin-top: 12px; }
+.home-page .nav { justify-content: center; gap: 10px; margin-top: 12px; }
 .home-page .nav-link { padding: 10px 14px; font-size: .85rem; }
 
 .home-page .page { padding-top: 0; }
