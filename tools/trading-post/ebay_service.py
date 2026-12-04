@@ -201,7 +201,8 @@ def subject_is_owner(data, config):
 def purge_owner(config):
     # The public endpoint checks this flag before reading any cached catalog.
     atomic_json(ROOT / "deletion-requested.json", {"received_at": time.time()})
-    for path in (ROOT / "public-inventory.json", ROOT / "inventory-preview.json", ROOT / "secrets" / "ebay-pending.json"):
+    for path in (ROOT / "public-inventory.json", ROOT / "inventory-preview.json", ROOT / "listing-categories.json",
+                 ROOT / "secrets" / "ebay-pending.json"):
         path.unlink(missing_ok=True)
     # App-level credentials remain to validate future notices; seller grants and
     # identifiers are removed and sync cannot restart without explicit review.

@@ -29,6 +29,13 @@ page shows the update time and warns after 30 minutes without a successful refre
 If the gateway is unavailable, visitors can still use the direct eBay seller link.
 New inventory does not require a GitHub commit or Pages deployment.
 
+The sync retrieves full eBay category paths with `GetItem`, caching them privately
+in `listing-categories.json` for up to 24 hours (renamed/new items refresh immediately).
+Removed listings are pruned on each successful sync; account deletion also removes
+this cache. Missing categories fail the refresh rather than publish an incomplete
+classification. Website filters keep trading cards separate and group everything
+else under **Storage Finds**, with subcategories such as Electronics and Collectibles.
+
 `install-task.ps1` installs `Scotts Trading Post eBay Sync`, running every five
 minutes and at the owner's Windows logon, without a visible window. It processes
 signed deletion notices on each run and refreshes listings approximately every

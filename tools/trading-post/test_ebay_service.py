@@ -70,10 +70,12 @@ class ServiceTests(unittest.TestCase):
 
     def test_owner_deletion_blocks_feed_and_removes_seller_grant(self):
         service.atomic_json(self.root / "public-inventory.json", {"items": ["synthetic"]})
+        service.atomic_json(self.root / "listing-categories.json", {"synthetic": "category"})
         config = dict(self.config, refresh_token="fake-refresh", eias_token="fake-id")
         service.purge_owner(config)
         self.assertTrue((self.root / "deletion-requested.json").exists())
         self.assertFalse((self.root / "public-inventory.json").exists())
+        self.assertFalse((self.root / "listing-categories.json").exists())
         saved = service.read_json(service.CREDENTIALS)
         self.assertNotIn("refresh_token", saved)
         self.assertNotIn("eias_token", saved)

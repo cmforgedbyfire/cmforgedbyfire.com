@@ -10,7 +10,7 @@
     const title = item.title || '';
     const text = `${category} ${title}`;
     const ccg = /\bCCG\b|collectible card|trading card game/i.test(category);
-    const sports = /^trading card singles$|^sports.*cards?/i.test(category);
+    const sports = /^trading card singles$|(?:^|:)sports(?: trading)? cards?(?:$|:)/i.test(category);
 
     if (magicListings.has(String(item.id)) ||
         /\bMTG\b|Magic:\s*The Gathering/i.test(title) ||
@@ -28,21 +28,17 @@
       }
       return ['Sports Cards', 'Other sports cards'];
     }
-    if (ccg || /non.sport.*card/i.test(category)) {
+    if (ccg || /non.sport.*card|trading cards?/i.test(category)) {
       return ['Collectibles', 'Other trading cards'];
     }
-    if (/keyboards?|keypads?/i.test(category)) return ['Electronics', 'Keyboards & keypads'];
-    if (/mice|trackballs?|touchpads?/i.test(category)) return ['Electronics', 'Mice & pointing devices'];
-    if (/\bdock(?:ing)?\b/i.test(title) && /thin clients|computers|accessories/i.test(category)) {
-      return ['Electronics', 'Docks & adapters'];
+    if (/computers?|laptops?|thin clients|keyboards?|keypads?|mice|trackballs?|touchpads?|electronics|headphones|speakers|cameras|cell phones/i.test(category)) {
+      return ['Storage Finds', 'Electronics'];
     }
-    if (/computers?|laptops?|thin clients/i.test(category)) return ['Electronics', 'Computers & accessories'];
-    if (/electronics|headphones|speakers|cameras|cell phones/i.test(category)) return ['Electronics', category];
-    if (/facial|skincare|skin care|beauty/i.test(text)) return ['Health & Beauty', 'Skincare & beauty equipment'];
-    if (/collectibles?|memorabilia|figurines|coins|stamps|antiques/i.test(category)) return ['Collectibles', category];
-    if (/toys|games|puzzles/i.test(category)) return ['Toys & Games', category];
-    if (/home|garden|furniture|kitchen/i.test(category)) return ['Home & Garden', category];
-    if (/clothing|shoes|accessories/i.test(category)) return ['Clothing & Accessories', category];
-    return ['Other Finds', category || 'General'];
+    if (/facial|skincare|skin care|beauty/i.test(text)) return ['Storage Finds', 'Health & Beauty'];
+    if (/collectibles?|memorabilia|figurines|coins|stamps|antiques/i.test(category)) return ['Storage Finds', 'Collectibles'];
+    if (/toys|games|puzzles/i.test(category)) return ['Storage Finds', 'Toys & Games'];
+    if (/home|garden|furniture|kitchen/i.test(category)) return ['Storage Finds', 'Home & Garden'];
+    if (/clothing|shoes|accessories/i.test(category)) return ['Storage Finds', 'Clothing & Accessories'];
+    return ['Storage Finds', 'Other finds'];
   };
 })();

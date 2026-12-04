@@ -3,6 +3,7 @@
 import argparse
 import base64
 import csv
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 import json
@@ -10,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
@@ -119,8 +121,50 @@ def active_listings(config):
         if page >= pages:
             if len(items) != expected_total:
                 raise ValueError("eBay returned an incomplete inventory. Retry the sync.")
-            return items
+            return enrich_categories(items, token)
     raise ValueError("Inventory exceeds the job's pagination limit.")
+
+
+def enrich_categories(items, token, cache_path=None):
+    # GetMyeBaySelling omits PrimaryCategory. GetItem supplies the full path,
+    # which keeps trading cards out of the website's Storage Finds category.
+    cache_path = cache_path or Path(os.environ["LOCALAPPDATA"]) / "Scotts Trading Post" / "listing-categories.json"
+    try:
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        if not isinstance(cached, dict):
+            cached = {}
+    except (FileNotFoundError, ValueError):
+        cached = {}
+    now = time.time()
+
+    def category_for(item):
+        previous = cached.get(item["id"], {})
+        if (isinstance(previous, dict) and previous.get("title") == item["title"]
+                and isinstance(previous.get("category"), str) and previous["category"]
+                and isinstance(previous.get("checkedAt"), (int, float))
+                and 0 <= now - previous["checkedAt"] < 86400):
+            return item["id"], previous
+        result = trading_call("GetItem", f'<ItemID>{item["id"]}</ItemID>'
+                              '<OutputSelector>Item.PrimaryCategory</OutputSelector>', token)
+        category = result.findtext("e:Item/e:PrimaryCategory/e:CategoryName", "", NS).strip()
+        if not category:
+            raise ValueError("eBay did not return a listing category. Retry the sync.")
+        return item["id"], {"title": item["title"], "category": category, "checkedAt": now}
+
+    # Only new, renamed or day-old listings need an extra API request.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        current = dict(pool.map(category_for, items))
+    for item in items:
+        item["category"] = current[item["id"]]["category"]
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", dir=cache_path.parent, encoding="utf-8", delete=False) as temp:
+        temporary = Path(temp.name)
+        json.dump(current, temp)
+    try:
+        os.replace(temporary, cache_path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return items
 
 
 def write_catalog(items, source):
