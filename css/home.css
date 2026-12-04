@@ -1,0 +1,78 @@
+/* The home page keeps its masthead at the left and its product catalog centered. */
+.home-page .site-header {
+  padding: 16px 0 14px;
+}
+
+.home-page .site-header > .container {
+  max-width: none;
+  margin: 0;
+  padding-inline: 24px;
+}
+
+.home-page .brand-row {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 20px;
+}
+
+.home-page .brand-logo {
+  width: 128px;
+  height: 128px;
+  flex-shrink: 0;
+}
+
+.home-page .brand-text { text-align: left; }
+.home-page .brand-title { font-size: clamp(1.6rem, 2.8vw, 2.35rem); }
+.home-page .brand-subtitle { font-size: 1.05rem; }
+.home-page .nav { justify-content: flex-start; gap: 10px; margin-top: 12px; }
+.home-page .nav-link { padding: 10px 14px; font-size: .85rem; }
+
+.home-page .page { padding-top: 0; }
+.home-page .section { max-width: 1720px; padding: 22px 24px; }
+.home-page .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.home-page .card { min-width: 0; padding: 20px; }
+.home-page .card-top { min-width: 0; }
+.home-page .card-top > div { min-width: 0; }
+.home-page .product-logo { width: 92px; height: 92px; flex-shrink: 0; border-radius: 18px; }
+.home-page .card-title { font-size: 1.3rem; }
+
+.home-page .software-list .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 30%);
+  grid-template-rows: auto 1fr auto auto;
+  gap: 14px 18px;
+}
+
+.home-page .software-list .card-top { grid-column: 1; grid-row: 1; }
+.home-page .software-list > .card > p.card-body { grid-column: 1; grid-row: 2; margin: 0; }
+.home-page .software-list .software-preview { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.home-page .software-list .software-preview img { aspect-ratio: 4 / 3; object-fit: contain; object-position: center; }
+.home-page .software-list .pill-row { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; margin: 0; }
+.home-page .software-list .card-actions { grid-column: 1 / -1; grid-row: 4; margin: 0; align-self: end; }
+.home-page .software-list .card:not(:has(.software-preview)) .card-top,
+.home-page .software-list .card:not(:has(.software-preview)) > p.card-body { grid-column: 1 / -1; }
+.home-page .card-actions { align-items: stretch; }
+.home-page .card-actions .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+
+@media (max-width: 1439px) {
+  .home-page .software-list .card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto; }
+  .home-page .software-list .software-preview { grid-column: 1; grid-row: 3; }
+  .home-page .software-list .software-preview img { aspect-ratio: 16 / 9; max-height: 230px; }
+  .home-page .software-list .pill-row { grid-row: 4; }
+  .home-page .software-list .card-actions { grid-row: 5; }
+}
+
+@media (max-width: 760px) {
+  .home-page .site-header > .container { padding-inline: 16px; }
+  .home-page .brand-row { gap: 12px; }
+  .home-page .brand-logo { width: 88px; height: 88px; border-radius: 18px; }
+  .home-page .brand-title { font-size: clamp(1.25rem, 4.4vw, 1.8rem); }
+  .home-page .brand-subtitle { font-size: .9rem; line-height: 1.4; }
+  .home-page .nav { gap: 8px; }
+  .home-page .nav-link { padding: 10px 12px; font-size: .78rem; }
+  .home-page .section { padding: 20px 16px; }
+  .home-page .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .home-page .card { padding: 16px; }
+  .home-page .product-logo { width: 76px; height: 76px; border-radius: 16px; }
+  .home-page .card-actions .btn { flex: 1 1 180px; }
+}
