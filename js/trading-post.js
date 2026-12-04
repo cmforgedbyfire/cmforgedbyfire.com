@@ -16,11 +16,26 @@
   showMarket(window.location.hash);
 })();
 
-(() => {
-  const snapshot = window.scottsTradingPostInventory;
+(async () => {
   const status = document.querySelector('#catalog-status');
+  status.textContent = 'Loading eBay listings…';
+  let snapshot;
+  try {
+    const response = await fetch('https://trev.cmforgedbyfire.com/api/scotts-trading-post/inventory', {
+      cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) throw new Error('Inventory unavailable');
+    snapshot = await response.json();
+  } catch {
+    status.textContent = 'The catalog is temporarily unavailable. Use “View Current Listings on eBay” above.';
+    return;
+  }
   if (!Array.isArray(snapshot?.items)) {
     status.textContent = 'Shop on eBay to see the current listings.';
+    return;
+  }
+  if (snapshot.unavailable) {
+    status.textContent = 'Visit the seller on eBay for current listings.';
     return;
   }
   const catalog = document.querySelector('#catalog');
@@ -49,7 +64,9 @@
     subcategory.replaceChildren(option('', children ? 'All subcategories' : 'Choose a category first'),
       ...(children ? sorted(children).map(child => option(child, `${child} (${children.get(child)})`)) : []));
   }
-  const date = new Date(snapshot.updatedAt).toLocaleDateString();
+  const updated = new Date(snapshot.updatedAt);
+  const date = updated.toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+  const stale = !Number.isFinite(updated.getTime()) || Date.now() - updated.getTime() > 30 * 60 * 1000;
   const price = item => new Intl.NumberFormat('en-US', {
     style: 'currency', currency: item.currency
   }).format(Number(item.price));
@@ -62,7 +79,7 @@
       [item.title, item.category, item.condition, ...item.browsing].some(value => (value || '').toLowerCase().includes(query))
     );
     const path = [category.value, subcategory.value].filter(Boolean).join(' / ');
-    status.textContent = `${items.length} of ${inventory.length} listings${path ? ` · ${path}` : ''} · Updated ${date}`;
+    status.textContent = `${items.length} of ${inventory.length} listings${path ? ` · ${path}` : ''} · Updated ${date}${stale ? ' · Update delayed; check eBay for current availability.' : ''}`;
     document.querySelector('#catalog-empty').hidden = items.length > 0;
     const cards = items.map(item => {
       const card = document.createElement('article');
