@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Shop Scott’s Trading Post for storage-unit finds, electronics, trading cards, and more. Join our live auctions on Whatnot or browse current eBay listings.">
+  <meta name="description" content="Shop Scott’s Trading Post for storage-unit finds, electronics, trading cards, and more. Join our Magic: The Gathering card auctions on Whatnot or browse current eBay listings.">
   <link rel="canonical" href="https://cmforgedbyfire.com/scotts-trading-post.html">
   <link rel="icon" href="favicon.ico">
   <title>Scott’s Trading Post | Storage Unit Finds</title>
@@ -33,12 +33,14 @@
     .hero { padding: clamp(2rem, 6vw, 4.75rem) 0; background: var(--forest); color: var(--cream); border-bottom: 2px solid var(--ink); }
     .hero h1 { margin: 0; max-width: 16ch; font: bold clamp(2.6rem, 7vw, 5.6rem)/.96 Georgia, serif; letter-spacing: -.04em; }
     .hero p { max-width: 49ch; margin: 1.1rem 0 1.5rem; font-size: clamp(1rem, 2.4vw, 1.2rem); }
-    .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 3rem); }
+    .hero-grid { display: grid; grid-template-columns: .85fr 1.4fr; align-items: center; gap: clamp(1.5rem, 4vw, 3rem); }
     .hero-grid > * { min-width: 0; }
-    .auction-feature { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #d6d353; border-radius: .9rem; background: #f5f58a; color: var(--ink); box-shadow: 0 12px 30px #071c2533; }
+    .auction-feature { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: 1.25rem; padding: 1.25rem; border: 1px solid #d6d353; border-radius: .9rem; background: #f5f58a; color: var(--ink); box-shadow: 0 12px 30px #071c2533; }
     .auction-kicker { display: inline-flex; align-items: center; gap: .5rem; font-size: .75rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
     .auction-kicker svg { flex: none; }
-    .auction-feature h2 { margin: .85rem 0 0; font: bold clamp(1.8rem, 3.5vw, 2.5rem)/1.05 Georgia, serif; letter-spacing: -.025em; }
+    .auction-art { display: block; width: min(100%, 22rem); margin: 0 auto; border-radius: .5rem; }
+    .auction-art img { display: block; width: 100%; height: auto; border-radius: inherit; }
+    .auction-feature h2 { margin: .85rem 0 0; font: bold clamp(1.65rem, 2.2vw, 2rem)/1.05 Georgia, serif; letter-spacing: -.025em; }
     .hero .auction-feature p { margin: .85rem 0 1.25rem; font-size: 1rem; }
     .auction-feature .button { width: 100%; gap: .7rem; background: var(--ink); color: var(--cream); text-align: center; }
     .auction-feature .button:hover { background: var(--forest); }
@@ -75,12 +77,13 @@
     .listing p { color: var(--muted); font-size: .9rem; }
     .marketplace-link { margin-top: 1rem; background: var(--forest); color: var(--cream); }
     footer { border-top: 1px solid var(--border); padding: 1rem 0; color: var(--muted); }
-    @media (max-width: 800px) {
+    @media (max-width: 1000px) {
       .hero-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 650px) {
       .wrap { width: calc(100% - 2rem); }
       .catalog-tools { grid-template-columns: 1fr; }
+      .auction-feature { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -104,15 +107,18 @@
       <div class="wrap hero-grid">
         <div>
           <h1 id="shop-title">Scott’s Trading Post</h1>
-          <p>I buy storage units and resell what I find. Join my auctions on Whatnot, or browse my listings on eBay, KSL Classifieds, and Facebook Marketplace.</p>
+          <p>I buy storage units and resell what I find. Join my Magic: The Gathering card auctions on Whatnot, or browse my listings on eBay, KSL Classifieds, and Facebook Marketplace.</p>
           <a class="button button-shop" href="https://www.ebay.com/sch/i.html?_ssn=scottstradingpost" target="_blank" rel="noopener">Shop Active Listings on eBay</a>
         </div>
         <aside class="auction-feature" aria-labelledby="auction-title">
+          <a class="auction-art" href="assets/scotts-whatnot-magic-auction.png" target="_blank" rel="noopener" aria-label="View the Magic card auction flyer full size (opens in a new tab)"><img src="assets/scotts-whatnot-magic-auction.png" width="1122" height="1402" alt="Scott’s Trading Post Magic: The Gathering live auction flyer, featuring uncommon, rare, and mythic card bundles and their starting bids." fetchpriority="high"></a>
+          <div>
           <span class="auction-kicker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>Live auctions · Whatnot</span>
-          <h2 id="auction-title">Catch the next find live.</h2>
-          <p>Join Scott’s Trading Post on Whatnot. Watch the auction, chat, and bid on your next find.</p>
+          <h2 id="auction-title">Magic: The Gathering card auction.</h2>
+          <p>Join Scott’s Trading Post on Whatnot to watch, chat, and bid on Magic card bundles, including uncommons, rares, and mythics.</p>
           <a class="button" href="https://www.whatnot.com/s/vnHtTO6x" target="_blank" rel="noopener">View Auction on Whatnot <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
           <p class="auction-note">See the start time, bookmark the show, or join while it’s live on Whatnot.</p>
+          </div>
         </aside>
       </div>
     </section>
