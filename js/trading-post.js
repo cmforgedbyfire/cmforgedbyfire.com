@@ -45,12 +45,16 @@
   const inventory = snapshot.items.map(item => ({
     ...item, browsing: window.scottsTradingPostCategory(item)
   }));
+  // Jewelry has its own category and remains part of all non-card Storage Finds.
+  const browsingPaths = item => item.browsing[0] === 'Jewelry'
+    ? [item.browsing, ['Storage Finds', 'Jewelry']] : [item.browsing];
   const groups = new Map();
   for (const item of inventory) {
-    const [parent, child] = item.browsing;
-    if (!groups.has(parent)) groups.set(parent, new Map());
-    const children = groups.get(parent);
-    children.set(child, (children.get(child) || 0) + 1);
+    for (const [parent, child] of browsingPaths(item)) {
+      if (!groups.has(parent)) groups.set(parent, new Map());
+      const children = groups.get(parent);
+      children.set(child, (children.get(child) || 0) + 1);
+    }
   }
   const sorted = map => [...map.keys()].sort((a, b) => a.localeCompare(b));
   const option = (value, label) => new Option(label, value);
@@ -74,9 +78,10 @@
   function render() {
     const query = search.value.trim().toLowerCase();
     const items = inventory.filter(item =>
-      (!category.value || item.browsing[0] === category.value) &&
-      (!subcategory.value || item.browsing[1] === subcategory.value) &&
-      [item.title, item.category, item.condition, ...item.browsing].some(value => (value || '').toLowerCase().includes(query))
+      browsingPaths(item).some(([parent, child]) =>
+        (!category.value || parent === category.value) &&
+        (!subcategory.value || child === subcategory.value)) &&
+      [item.title, item.category, item.condition, ...browsingPaths(item).flat()].some(value => (value || '').toLowerCase().includes(query))
     );
     const path = [category.value, subcategory.value].filter(Boolean).join(' / ');
     status.textContent = `${items.length} of ${inventory.length} listings${path ? ` · ${path}` : ''} · Updated ${date}${stale ? ' · Update delayed; check eBay for current availability.' : ''}`;

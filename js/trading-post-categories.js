@@ -31,6 +31,15 @@
     if (ccg || /non.sport.*card|trading cards?/i.test(category)) {
       return ['Collectibles', 'Other trading cards'];
     }
+    if (/jewel(?:ry|lery)|(?:^|:)watches(?:$|:)/i.test(category)) {
+      if (/mixed lots?|\bbags?\b|\bbundles?\b|\blots?\b/i.test(text)) return ['Jewelry', 'Bags & mixed lots'];
+      if (/necklaces?|pendants?/i.test(text)) return ['Jewelry', 'Necklaces & pendants'];
+      if (/bracelets?|charms?|\bcuffs?\b/i.test(text)) return ['Jewelry', 'Bracelets & charms'];
+      if (/earrings?/i.test(text)) return ['Jewelry', 'Earrings'];
+      if (/\brings?\b/i.test(text)) return ['Jewelry', 'Rings'];
+      if (/\bwatches\b|\bwatch\b/i.test(title)) return ['Jewelry', 'Watches'];
+      return ['Jewelry', 'Other jewelry'];
+    }
     if (/computers?|laptops?|thin clients|keyboards?|keypads?|mice|trackballs?|touchpads?|electronics|headphones|speakers|cameras|cell phones/i.test(category)) {
       return ['Storage Finds', 'Electronics'];
     }
